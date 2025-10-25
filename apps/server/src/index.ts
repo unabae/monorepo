@@ -1,12 +1,13 @@
 import { Hono } from "hono";
+import { PORT } from "./config/env";
 
 const app = new Hono();
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
-});
-app.get("/health", (c) => {
-  return c.text("OK");
-});
+app.get("/", (c) => c.text("Hello Hono!"));
 
-export default app;
+console.log(`Server running on http://localhost:${PORT}`);
+
+export default {
+  port: Number(PORT),
+  fetch: app.fetch,
+};
